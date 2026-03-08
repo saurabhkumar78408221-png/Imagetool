@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Compressor</title>
+</head>
+<body style="font-family:Arial;text-align:center">
+
+<h2>Image Compressor</h2>
+
+<input type="file" id="upload"><br><br>
+<input type="range" id="quality" min="0.1" max="1" step="0.1" value="0.7"><br><br>
+<button onclick="compress()">Compress</button>
+
+<br><br>
+<a id="download"></a>
+
+<script>
+function compress(){
+const file=document.getElementById("upload").files[0];
+const q=document.getElementById("quality").value;
+
+const reader=new FileReader();
+reader.onload=function(e){
+
+const img=new Image();
+img.src=e.target.result;
+
+img.onload=function(){
+
+const canvas=document.createElement("canvas");
+canvas.width=img.width;
+canvas.height=img.height;
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0);
+
+canvas.toBlob(function(blob){
+
+const url=URL.createObjectURL(blob);
+const link=document.getElementById("download");
+link.href=url;
+link.download="compressed.jpg";
+link.innerText="Download Image";
+
+},"image/jpeg",q);
+
+}
+
+}
+
+reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>

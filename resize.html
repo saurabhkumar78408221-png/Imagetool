@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resize Image</title>
+</head>
+<body style="font-family:Arial;text-align:center">
+
+<h2>Resize Image</h2>
+
+<input type="file" id="upload"><br><br>
+Width <input type="number" id="w">
+Height <input type="number" id="h"><br><br>
+
+<button onclick="resize()">Resize</button>
+
+<br><br>
+<a id="download"></a>
+
+<script>
+function resize(){
+
+const file=document.getElementById("upload").files[0];
+const w=document.getElementById("w").value;
+const h=document.getElementById("h").value;
+
+const reader=new FileReader();
+reader.onload=function(e){
+
+const img=new Image();
+img.src=e.target.result;
+
+img.onload=function(){
+
+const canvas=document.createElement("canvas");
+canvas.width=w;
+canvas.height=h;
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,w,h);
+
+const url=canvas.toDataURL();
+
+const link=document.getElementById("download");
+link.href=url;
+link.download="resized.png";
+link.innerText="Download Image";
+
+}
+
+}
+
+reader.readAsDataURL(file);
+
+}
+</script>
+
+</body>
+</html>

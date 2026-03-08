@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Image</title>
+</head>
+<body style="font-family:Arial;text-align:center">
+
+<h2>Crop Image</h2>
+
+<input type="file" id="upload"><br><br>
+
+X <input type="number" id="x" value="0">
+Y <input type="number" id="y" value="0"><br><br>
+
+Width <input type="number" id="w">
+Height <input type="number" id="h"><br><br>
+
+<button onclick="crop()">Crop</button>
+
+<br><br>
+<a id="download"></a>
+
+<script>
+function crop(){
+
+const file=document.getElementById("upload").files[0];
+const x=parseInt(document.getElementById("x").value);
+const y=parseInt(document.getElementById("y").value);
+const w=parseInt(document.getElementById("w").value);
+const h=parseInt(document.getElementById("h").value);
+
+const reader=new FileReader();
+reader.onload=function(e){
+
+const img=new Image();
+img.src=e.target.result;
+
+img.onload=function(){
+
+const canvas=document.createElement("canvas");
+canvas.width=w;
+canvas.height=h;
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,x,y,w,h,0,0,w,h);
+
+const url=canvas.toDataURL();
+
+const link=document.getElementById("download");
+link.href=url;
+link.download="cropped.png";
+link.innerText="Download Image";
+
+}
+
+}
+
+reader.readAsDataURL(file);
+
+}
+</script>
+
+</body>
+</html>
